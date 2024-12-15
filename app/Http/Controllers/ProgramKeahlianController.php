@@ -149,7 +149,7 @@ class ProgramKeahlianController extends Controller
      */
     public function update(Request $request, ProgramKeahlian $programKeahlian, $idParams)
     {
-        if (!isKepalaSekolah($request->user()->id)) return response()->json([
+        if (!isKepalaSekolah($request->user()->id) && !isKepalaProgramKeahlian($request->user()->id, $idParams)) return response()->json([
             "statusCode" => 403,
             "message" => "Forbidden access.",
         ], 403);
@@ -176,7 +176,7 @@ class ProgramKeahlianController extends Controller
 
         if ($request->filled('name')) $programKeahlianUpdate["name"] = $request->name;
         if ($request->filled('alias')) $programKeahlianUpdate["alias"] = $request->alias;
-        if ($request->filled('users_id'))
+        if ($request->filled('users_id') && isKepalaSekolah($request->user()->id))
         {
             // Cek apakah pengguna yang diberikan ID-nya ada
             $user = User::where("id", $request->users_id)->first();
