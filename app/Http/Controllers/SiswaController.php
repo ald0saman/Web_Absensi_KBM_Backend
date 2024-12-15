@@ -72,7 +72,7 @@ class SiswaController extends Controller
      */
     public function store(Request $request)
     {
-        if (!isKepalaSekolah($request->user()->id)) return response()->json([
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $request->kelas_id)) return response()->json([
             "statusCode" => 403,
             "message" => "Forbidden access.",
         ], 403);
@@ -179,7 +179,7 @@ class SiswaController extends Controller
      */
     public function update(Request $request, Siswa $siswa, $idParams)
     {
-        if (!isKepalaSekolah($request->user()->id)) return response()->json([
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $request->kelas_id)) return response()->json([
             "statusCode" => 403,
             "message" => "Forbidden access.",
         ], 403);
@@ -224,7 +224,7 @@ class SiswaController extends Controller
      */
     public function destroy(Request $request, Siswa $siswa, $idParams)
     {
-        if (!isKepalaSekolah($request->user()->id)) return response()->json([
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $request->kelas_id)) return response()->json([
             "statusCode" => 403,
             "message" => "Forbidden access.",
         ], 403);
