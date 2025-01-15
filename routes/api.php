@@ -41,6 +41,7 @@ Route::get("/absensi/guru/show/{hari_tanggal}/{kelas_id}", [AbsensiGuruControlle
 Route::post("/absensi/guru/update/{id}", [AbsensiGuruController::class, "update"])->middleware('auth:sanctum');
 Route::delete("/absensi/guru/destroy/{id}", [AbsensiGuruController::class, "destroy"])->middleware('auth:sanctum');
 Route::get("/absensi/guru/leaderboard/{hari_tanggal}", [AbsensiGuruController::class, "leaderboard"])->middleware('auth:sanctum');
+Route::get("/absensi/guru/download/{start_tanggal}/{end_tanggal}/{kelas_id}", [AbsensiGuruController::class, "download"])->middleware('auth:sanctum');
 
 Route::get("/absensi/siswa/index/{hari_tanggal}/{kelas_id}", [AbsensiSiswaController::class, "index"])->middleware('auth:sanctum');
 Route::post("/absensi/siswa/store", [AbsensiSiswaController:: class, "store"])->middleware('auth:sanctum');
