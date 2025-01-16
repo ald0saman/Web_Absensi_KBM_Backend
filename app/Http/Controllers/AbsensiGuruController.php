@@ -455,7 +455,7 @@ class AbsensiGuruController extends Controller
 
         $pdf = Pdf::loadView('absensi.guru.download', ['kelasData' => $checkKelasData, 'startDate' => $startDate->translatedFormat("l, d F Y"), 'endDate' => $endDate->translatedFormat("l, d F Y"), 'groupedData' => $groupedData]);
         $pdf->setPaper('a4', 'landscape');
-        $fileName = $checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ') ' . uniqid() . ' .pdf';
+        $fileName = $checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . ' ' . uniqid() . '.pdf';
 
         $file = $pdf->download()->getOriginalContent();
         Storage::disk('public')->put('download/absensi-guru/' . $fileName, $file);
