@@ -19,11 +19,15 @@
             page-break-after: always;
         }
 
-        header {
+        body {
+            padding: 24px 24px;
+        }
+
+        /* header {
             min-height: calc(100% - 24px - 24px);
             width: calc(100% - 24px - 24px);
             padding: 24px 24px;
-        }
+        } */
 
         header h1:first-child {
             font-size: 4rem;
@@ -51,11 +55,11 @@
             padding: 8px 8px;
         }
 
-        section {
+        /* section {
             min-height: calc(100% - 24px - 24px);
             width: calc(100% - 24px - 24px);
             padding: 24px 24px;
-        }
+        } */
 
         section table {
             border-collapse: collapse;
@@ -68,15 +72,19 @@
         }
 
         section table tr th:first-child {
+            width: 30%;
+        }
+
+        section table tr th:nth-child(2) {
             width: 20%;
         }
 
-        section table tr th:nth-child(2), section table tr th:nth-child(3), section table tr th:nth-child(4), section table tr th:nth-child(5) {
-            width: 16.5%;
+        section table tr th:nth-child(4) {
+            width: 12%;
         }
 
         section table tr td {
-            padding: 16px 8px;
+            padding: 8px 8px;
         }
 
         section div h1 {

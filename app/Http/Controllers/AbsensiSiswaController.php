@@ -513,7 +513,7 @@ class AbsensiSiswaController extends Controller
         ], 404);
 
         $pdf = Pdf::loadView('absensi.siswa.download', ['kelasData' => $checkKelasData, 'startDate' => $startDate->translatedFormat("l, d F Y"), 'endDate' => $endDate->translatedFormat("l, d F Y"), 'groupedData' => $groupedDataEx]);
-        $pdf->setPaper('a4', 'landscape');
+        // $pdf->setPaper('a4', 'landscape');
         $fileName = $checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . ' ' . uniqid() . '.pdf';
 
         $file = $pdf->download()->getOriginalContent();
