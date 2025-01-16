@@ -11,6 +11,8 @@ use App\Http\Resources\ResponseResource;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 use Validator;
 
 class AbsensiSiswaController extends Controller
@@ -439,5 +441,86 @@ class AbsensiSiswaController extends Controller
             ->get();
     
         return new ResponseResource(200, "Absensi siswa leaderboard successfully.", $leaderboard);
+    }
+
+    public function download(Request $request, $startTanggalParams, $endTanggalParams, $kelasIDParams)
+    {
+        // Memeriksa format tanggal yang diberikan
+        $checkStartTanggal = Carbon::hasFormat($startTanggalParams, 'Y-m-d');
+        if (!$checkStartTanggal) return response()->json([
+            "statusCode" => 422,
+            "message" => "The start date field must be a valid date.",
+        ], 422);
+
+        // Memeriksa format tanggal yang diberikan
+        $checkEndTanggal = Carbon::hasFormat($endTanggalParams, 'Y-m-d');
+        if (!$checkEndTanggal) return response()->json([
+            "statusCode" => 422,
+            "message" => "The end date field must be a valid date.",
+        ], 422);
+
+        // Mencari kelas berdasarkan id yang diberikan
+        $checkKelas = Kelas::where("id", $kelasIDParams)->first();
+        if (!$checkKelas) return response()->json([
+            "statusCode" => 404,
+            "message" => "The selected kelas id is invalid.",
+        ], 404);
+
+        $checkKelasData = [
+            "id" => $checkKelas->id,
+            "kelas" => $checkKelas->kelas,
+            "program_keahlians" => ProgramKeahlian::where("id", $checkKelas->program_keahlians_id)->first(),
+            "nomor" => $checkKelas->nomor,
+            "nama" => $checkKelas->kelas . " " . ProgramKeahlian::where("id", $checkKelas->program_keahlians_id)->first()->alias . " " . $checkKelas->nomor,
+            "users" => User::where("id", $checkKelas->users_id)->first(),
+            "created_at" => $checkKelas->created_at,
+            "updated_at" => $checkKelas->updated_at,
+        ];
+
+        $startDate = Carbon::createFromFormat('Y-m-d', $startTanggalParams)->startOfDay();
+        $endDate = Carbon::createFromFormat('Y-m-d', $endTanggalParams)->startOfDay();
+
+        $absensiSiswa = AbsensiSiswa::where("kelas_id", $kelasIDParams)->whereBetween("hari_tanggal", [$startDate, $endDate])->orderBy("hari_tanggal", "asc")->orderBy("jam_pembelajaran", "asc")->get();
+        // Membentuk array data absensi
+        $absensiSiswaData = $absensiSiswa->map(function ($key) use ($checkKelasData) {
+            return [
+                "id" => $key->id,
+                "hari_tanggal" => $key->hari_tanggal,
+                "kelas" => $checkKelasData,
+                "jam_pembelajaran" => $key->jam_pembelajaran,
+                "siswas" => Siswa::where("id", $key->siswas_id)->first(),
+                "keterangan" => $key->keterangan,
+                "foto_kegiatan" => $key->foto_kegiatan,
+                "created_at" => $key->created_at,
+                "updated_at" => $key->updated_at,
+            ];
+        });
+
+        // Mengonversi data menjadi koleksi Laravel dan memisahkan data absensi berdasarkan hari
+        $groupedData = collect($absensiSiswaData)->groupBy(function ($item) {
+            return Carbon::parse($item['hari_tanggal'])->translatedFormat("l, d F Y"); // Mengambil nama hari
+        });
+
+        // Group ulang berdasarkan jam pembelajaran dalam setiap hari
+        $groupedDataEx = $groupedData->map(function ($items) {
+            return collect($items)->groupBy('jam_pembelajaran');
+        });
+
+        // Cek apakah data absensi kosong
+        if ($groupedDataEx->isEmpty()) return response()->json([
+            "statusCode" => 404,
+            "message" => "No attendance records found for the date starting '" . $startDate->translatedFormat("d-m-Y") . "' and ending '" . $endDate->translatedFormat("d-m-Y") . "' in class '" . $checkKelasData["nama"] . "' (ID: '" . $checkKelasData["id"] . "')."
+        ], 404);
+
+        $pdf = Pdf::loadView('absensi.siswa.download', ['kelasData' => $checkKelasData, 'startDate' => $startDate->translatedFormat("l, d F Y"), 'endDate' => $endDate->translatedFormat("l, d F Y"), 'groupedData' => $groupedDataEx]);
+        $pdf->setPaper('a4', 'landscape');
+        $fileName = $checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . ' ' . uniqid() . '.pdf';
+
+        $file = $pdf->download()->getOriginalContent();
+        Storage::disk('public')->put('download/absensi-siswa/' . $fileName, $file);
+
+        return new ResponseResource(200, "Absensi siswa download successfully.", null, env("APP_URL") . "/storage/download/absensi-siswa/" . $fileName);
+        
+        // return $pdf->download($checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . '.pdf');
     }
 }

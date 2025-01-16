@@ -49,6 +49,7 @@ Route::get("/absensi/siswa/show/{hari_tanggal}/{kelas_id}", [AbsensiSiswaControl
 Route::post("/absensi/siswa/update/{hari_tanggal}/{kelas_id}/{jam_pembelajaran}", [AbsensiSiswaController:: class, "update"])->middleware('auth:sanctum');
 Route::delete("/absensi/siswa/destroy/{hari_tanggal}/{kelas_id}/{jam_pembelajaran}", [AbsensiSiswaController:: class, "destroy"])->middleware('auth:sanctum');
 Route::get("/absensi/siswa/leaderboard/{hari_tanggal}", [AbsensiSiswaController::class, "leaderboard"])->middleware('auth:sanctum');
+Route::get("/absensi/siswa/download/{start_tanggal}/{end_tanggal}/{kelas_id}", [AbsensiSiswaController::class, "download"])->middleware('auth:sanctum');
 
 Route::get("/piket/index/", [PiketController::class, "index"])->middleware('auth:sanctum');
 Route::post("/piket/store", [PiketController::class, "store"])->middleware('auth:sanctum');
