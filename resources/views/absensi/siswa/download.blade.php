@@ -34,7 +34,7 @@
             text-align: center;
         }
 
-        header h1:nth-child(2) {
+        header h2 {
             text-align: center;
         }
 
@@ -102,9 +102,9 @@
     </style>
 </head>
 <body>
-<header>
+    <header>
         <h1>Absensi Siswa</h1>
-        <h1>{{ $startDate }} - {{ $endDate }}</h1>
+        <h2>{{ $startDate }} - {{ $endDate }}</h2>
         <table border>
             <tbody>
                 <tr>
