@@ -11,6 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Carbon\Carbon;
 use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Facades\Storage;
 use Validator;
 
 class AbsensiGuruController extends Controller
@@ -454,6 +455,13 @@ class AbsensiGuruController extends Controller
 
         $pdf = Pdf::loadView('absensi.guru.download', ['kelasData' => $checkKelasData, 'startDate' => $startDate->translatedFormat("l, d F Y"), 'endDate' => $endDate->translatedFormat("l, d F Y"), 'groupedData' => $groupedData]);
         $pdf->setPaper('a4', 'landscape');
-        return $pdf->download($checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . '.pdf');
+        $fileName = $checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ') ' . uniqid() . ' .pdf';
+
+        $file = $pdf->download()->getOriginalContent();
+        Storage::disk('public')->put('download/absensi-guru/' . $fileName, $file);
+
+        return new ResponseResource(200, "Absensi guru download successfully.", null, env("APP_URL") . "/storage/download/absensi-guru/" . $fileName);
+
+        // return $pdf->download($checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . '.pdf');
     }
 }

@@ -11,6 +11,7 @@ class ResponseResource extends JsonResource
     public $statusCode;
     public $message;
     public $resource;
+    public $redirect;
 
     /**
      * __construct
@@ -18,15 +19,16 @@ class ResponseResource extends JsonResource
      * @param  mixed $statusCode
      * @param  mixed $message
      * @param  mixed $resource
-     * @param  mixed $resource
+     * @param  mixed $redirect
      * @return void
      */
-    public function __construct($statusCode, $message, $resource = null)
+    public function __construct($statusCode, $message, $resource = null, $redirect = null)
     {
         parent::__construct($resource);
         $this->statusCode       = $statusCode;
         $this->message          = $message;
         $this->resource         = $resource;
+        $this->redirect         = $redirect;
     }
 
     /**
@@ -45,6 +47,11 @@ class ResponseResource extends JsonResource
         // Tambahkan resource jika ada
         if ($this->resource) {
             $response['data'] = $this->resource;
+        }
+
+        // Tambahkan redirect jika ada
+        if ($this->redirect) {
+            $response['redirect'] = $this->redirect;
         }
 
         return $response;
