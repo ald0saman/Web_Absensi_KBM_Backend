@@ -519,7 +519,7 @@ class AbsensiSiswaController extends Controller
         $file = $pdf->download()->getOriginalContent();
         Storage::disk('public')->put('download/absensi-siswa/' . $fileName, $file);
 
-        return new ResponseResource(200, "Absensi siswa download successfully.", null, env("APP_URL") . "/storage/download/absensi-siswa/" . $fileName);
+        return new ResponseResource(200, "Absensi siswa download successfully.", null, $fileName);
         
         // return $pdf->download($checkKelasData['nama'] . ' ' . '(' . $startDate->translatedFormat("d-m-Y") . ' - ' . $endDate->translatedFormat("d-m-Y") . ')' . '.pdf');
     }
