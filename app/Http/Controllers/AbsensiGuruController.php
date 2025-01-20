@@ -390,6 +390,11 @@ class AbsensiGuruController extends Controller
 
     public function download(Request $request, $startTanggalParams, $endTanggalParams, $kelasIDParams)
     {
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $kelasIDParams)) return response()->json([
+            "statusCode" => 403,
+            "message" => "Forbidden access.",
+        ], 403);
+
         // Memeriksa format tanggal yang diberikan
         $checkStartTanggal = Carbon::hasFormat($startTanggalParams, 'Y-m-d');
         if (!$checkStartTanggal) return response()->json([
