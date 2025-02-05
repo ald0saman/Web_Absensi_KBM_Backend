@@ -20,6 +20,7 @@ return new class extends Migration
             $table->integer("guru_pengajar_id");
             $table->enum("keterangan", ["Masuk", "Tidak masuk"]);
             $table->string("foto_kegiatan");
+            $table->integer("created_by");
             $table->timestamps();
         });
     }

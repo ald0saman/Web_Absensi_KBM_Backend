@@ -69,6 +69,7 @@ class AbsensiGuruController extends Controller
                 "guru_pengajar" => User::where("id", $key->guru_pengajar_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -166,6 +167,7 @@ class AbsensiGuruController extends Controller
             "guru_pengajar_id" => $request->guru_pengajar_id,
             "keterangan" => $request->keterangan,
             "foto_kegiatan" => $fileName,
+            "created_by" => $request->user()->id,
         ]);
 
         $absensiGuruData = [
@@ -177,6 +179,7 @@ class AbsensiGuruController extends Controller
             "guru_pengajar" => User::where("id", $absensiGuru->guru_pengajar_id)->first(),
             "keterangan" => $absensiGuru->keterangan,
             "foto_kegiatan" => $absensiGuru->foto_kegiatan,
+            "created_by" => User::where("id", $absensiGuru->created_by)->first(),
             "created_at" => $absensiGuru->created_at,
             "updated_at" => $absensiGuru->updated_at,
         ];
@@ -233,6 +236,7 @@ class AbsensiGuruController extends Controller
             $data["guru_pengajar"] = User::where("id", $key->guru_pengajar_id)->first();
             $data["keterangan"] = $key->keterangan;
             $data["foto_kegiatan"] = $key->foto_kegiatan;
+            $data["created_by"] = User::where("id", $key->created_by)->first();
             $data["created_at"] = $key->created_at;
             $data["updated_at"] = $key->updated_at;
 
@@ -322,6 +326,7 @@ class AbsensiGuruController extends Controller
             "guru_pengajar" => User::where("id", $absensiGuru->guru_pengajar_id)->first(),
             "keterangan" => $absensiGuru->keterangan,
             "foto_kegiatan" => $absensiGuru->foto_kegiatan,
+            "created_by" => User::where("id", $absensiGuru->created_by)->first(),
             "created_at" => $absensiGuru->created_at,
             "updated_at" => $absensiGuru->updated_at,
         ];
@@ -442,6 +447,7 @@ class AbsensiGuruController extends Controller
                 "guru_pengajar" => User::where("id", $key->guru_pengajar_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];

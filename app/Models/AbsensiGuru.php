@@ -15,6 +15,7 @@ class AbsensiGuru extends Model
         "guru_pengajar_id",
         "keterangan",
         "foto_kegiatan",
+        "created_by",
         "created_at",
         "updated_at",
     ];
