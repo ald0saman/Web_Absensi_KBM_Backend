@@ -14,6 +14,7 @@ class AbsensiSiswa extends Model
         "siswas_id",
         "keterangan",
         "foto_kegiatan",
+        "created_by",
         "created_at",
         "updated_at",
     ];

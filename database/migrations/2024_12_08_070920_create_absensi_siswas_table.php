@@ -19,6 +19,7 @@ return new class extends Migration
             $table->integer("siswas_id");
             $table->enum("keterangan", ["Hadir", "Sakit", "Izin", "Tanpa kabar"]);
             $table->string("foto_kegiatan");
+            $table->integer("created_by");
             $table->timestamps();
         });
     }

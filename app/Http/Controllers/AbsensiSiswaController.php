@@ -69,6 +69,7 @@ class AbsensiSiswaController extends Controller
                 "siswas" => Siswa::where("id", $key->siswas_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -172,6 +173,7 @@ class AbsensiSiswaController extends Controller
                 "siswas_id" => $key["siswas_id"],
                 "keterangan" => $key["keterangan"],
                 "foto_kegiatan" => $fileName,
+                "created_by" => $request->user()->id,
             ]);
 
             $absensiSiswaData = [
@@ -182,6 +184,7 @@ class AbsensiSiswaController extends Controller
                 "siswas" => Siswa::where("id", $absensiSiswa->siswas_id)->first(),
                 "keterangan" => $absensiSiswa->keterangan,
                 "foto_kegiatan" => $absensiSiswa->foto_kegiatan,
+                "created_by" => User::where("id", $absensiSiswa->created_by)->first(),
                 "created_at" => $absensiSiswa->created_at,
                 "updated_at" => $absensiSiswa->updated_at
             ];
@@ -240,6 +243,7 @@ class AbsensiSiswaController extends Controller
                 "siswas" => Siswa::where("id", $key->siswas_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -347,6 +351,7 @@ class AbsensiSiswaController extends Controller
                 "siswas" => Siswa::where("id", $key->siswas_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -496,6 +501,7 @@ class AbsensiSiswaController extends Controller
                 "siswas" => Siswa::where("id", $key->siswas_id)->first(),
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
+                "created_by" => User::where("id", $key->created_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
