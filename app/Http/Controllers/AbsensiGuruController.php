@@ -346,17 +346,17 @@ class AbsensiGuruController extends Controller
      */
     public function destroy(Request $request, AbsensiGuru $absensiGuru, $idParams)
     {
-        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $request->kelas_id) && !isPiket($request->user()->id)) return response()->json([
-            "statusCode" => 403,
-            "message" => "Forbidden access.",
-        ], 403);
-
         // Mencari record absensi berdasarkan ID yang diberikan
         $absensiGuru = AbsensiGuru::where("id", $idParams)->first();
         if (!$absensiGuru) return response()->json([
             "statusCode" => 404,
             "message" => "No attendance record found for teacher with ID '$idParams'."
         ], 404);
+
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $absensiGuru->kelas_id) && !isPiket($request->user()->id)) return response()->json([
+            "statusCode" => 403,
+            "message" => "Forbidden access.",
+        ], 403);
 
         // Menghapus record absensi yang ditemukan
         $absensiGuru->delete();
