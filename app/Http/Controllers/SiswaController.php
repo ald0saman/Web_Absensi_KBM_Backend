@@ -224,17 +224,17 @@ class SiswaController extends Controller
      */
     public function destroy(Request $request, Siswa $siswa, $idParams)
     {
-        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $request->kelas_id)) return response()->json([
-            "statusCode" => 403,
-            "message" => "Forbidden access.",
-        ], 403);
-        
         $siswa = Siswa::where("id", $idParams)->first();
         if (!$siswa) return response()->json([
             "statusCode" => 404,
             "message" => "The selected siswa id is invalid.",
         ], 404);
 
+        if (!isKepalaSekolah($request->user()->id) && !isWaliKelas($request->user()->id, $siswa->kelas_id)) return response()->json([
+            "statusCode" => 403,
+            "message" => "Forbidden access.",
+        ], 403);
+        
         $siswa->delete();
 
         return new ResponseResource(200, "Student successfully deleted.");
