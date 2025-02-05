@@ -70,6 +70,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
                 "created_by" => User::where("id", $key->created_by)->first(),
+                "updated_by" => User::where("id", $key->updated_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -174,6 +175,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $key["keterangan"],
                 "foto_kegiatan" => $fileName,
                 "created_by" => $request->user()->id,
+                "updated_by" => $request->user()->id,
             ]);
 
             $absensiSiswaData = [
@@ -185,6 +187,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $absensiSiswa->keterangan,
                 "foto_kegiatan" => $absensiSiswa->foto_kegiatan,
                 "created_by" => User::where("id", $absensiSiswa->created_by)->first(),
+                "updated_by" => User::where("id", $absensiSiswa->updated_by)->first(),
                 "created_at" => $absensiSiswa->created_at,
                 "updated_at" => $absensiSiswa->updated_at
             ];
@@ -244,6 +247,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
                 "created_by" => User::where("id", $key->created_by)->first(),
+                "updated_by" => User::where("id", $key->updated_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -338,6 +342,8 @@ class AbsensiSiswaController extends Controller
             $absensiSiswa->update(["keterangan" => $key["keterangan"]]);
         }
 
+        $absensiSiswa->update(["updated_by" => $request->user()->id]);
+
         // Mengambil absensi berdasarkan tanggal, kelas dan mengurutkannya berdasarkan jam pembelajaran
         $absensiSiswa = AbsensiSiswa::where("hari_tanggal", $hariTanggalParams)->where("kelas_id", $kelasIDParams)->where("jam_pembelajaran", $jamPembelajaranParams)->get();
 
@@ -352,6 +358,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
                 "created_by" => User::where("id", $key->created_by)->first(),
+                "updated_by" => User::where("id", $key->updated_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];
@@ -502,6 +509,7 @@ class AbsensiSiswaController extends Controller
                 "keterangan" => $key->keterangan,
                 "foto_kegiatan" => $key->foto_kegiatan,
                 "created_by" => User::where("id", $key->created_by)->first(),
+                "updated_by" => User::where("id", $key->updated_by)->first(),
                 "created_at" => $key->created_at,
                 "updated_at" => $key->updated_at,
             ];

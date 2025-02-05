@@ -20,6 +20,7 @@ return new class extends Migration
             $table->enum("keterangan", ["Hadir", "Sakit", "Izin", "Tanpa kabar"]);
             $table->string("foto_kegiatan");
             $table->integer("created_by");
+            $table->integer("updated_by");
             $table->timestamps();
         });
     }
